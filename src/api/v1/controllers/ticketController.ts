@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import { getAllTicketsService, getTicketByIdService } from "../services/ticketServices"
+import { getAllTicketsService, getTicketByIdService, createTicketService } from "../services/ticketServices"
 import {HTTP_STATUS} from "../../../constants/httpConstants"
 
 export const getAllTickets = (req: Request, res: Response) => {
@@ -27,3 +27,35 @@ export const getTicketById = (req: Request, res: Response) => {
 
     res.status(HTTP_STATUS.OK).json(result)
 };
+
+export const createTicket = (req: Request, res: Response) => {
+    const {title, description, priority} = req.body
+
+    //Check for missing title
+    if (!title) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Missing required field: title"
+        });
+        return;
+    }
+
+    //check for missing description
+    if (!description) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Missing required field: description"
+        });
+        return;
+    }
+
+    //CHeck for priority
+    const validPriorities = ["critical", "high", "medium", "low"];
+    if (!priority || !validPriorities.includes(priority)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Invalid priority. Must be one of : critical, high, medium, low"
+        });
+        return;
+    }
+
+    const newTicket = createTicketService(req.body);
+    res.status(HTTP_STATUS.CREATED).json(newTicket)
+}

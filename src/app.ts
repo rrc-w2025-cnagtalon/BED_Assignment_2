@@ -1,7 +1,13 @@
 import express, { Express } from "express";
+import ticketRoutes from "./api/v1/routes/ticketRoutes"
 
 // Initialize Express application
 const app: Express = express();
+
+//Parsing Middleware
+app.use(express.json());
+
+app.use("/", ticketRoutes);
 
 // Define a route
 app.get("/", (req, res) => {

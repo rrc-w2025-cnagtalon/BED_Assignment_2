@@ -1,8 +1,11 @@
 import express, { Express } from "express";
+import morgan from "morgan"
 import ticketRoutes from "./api/v1/routes/ticketRoutes"
 
 // Initialize Express application
 const app: Express = express();
+
+app.use(morgan("combined"));
 
 //Parsing Middleware
 app.use(express.json());

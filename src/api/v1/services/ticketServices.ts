@@ -35,3 +35,11 @@ export const createTicketService = (ticketData: { title: string, description: st
     tickets.push(newTicket);
     return newTicket; 
 };
+
+/**
+ * Finds a ticket by its ID
+ * Returns the ticket object if found, or undefined if not found
+ */
+export const getTicketByIdService = (id: number): Ticket | undefined => {
+    return tickets.find((ticket) => ticket.id === id);
+};

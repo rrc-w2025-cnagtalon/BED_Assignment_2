@@ -1,6 +1,6 @@
 import {Request, Response} from "express";
-import { getAllTicketsService, createTicketService } from "../services/ticketServices"
-//getTicketByIdService,  deleteTicketService, updateTicketService
+import { getAllTicketsService, createTicketService, getTicketByIdService } from "../services/ticketServices"
+//  deleteTicketService, updateTicketService
 import {HTTP_STATUS} from "../../../constants/httpConstants"
 
 export const getAllTickets = (req: Request, res: Response) => {
@@ -8,26 +8,26 @@ export const getAllTickets = (req: Request, res: Response) => {
     res.status(HTTP_STATUS.OK).json(result)
 };
 
-// export const getTicketById = (req: Request, res: Response) => {
-//     const id = parseInt(req.params.id)
+export const getTicketById = (req: Request, res: Response) => {
+    const id = parseInt(req.params.id)
     
-//     if (Number.isNaN(id)) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({ 
-//             message: "ID must be convertible to a number" });
-//         return;
-//     }
+    if (Number.isNaN(id)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({ 
+            message: "ID must be convertible to a number" });
+        return;
+    }
     
-//     let result = getTicketByIdService(id)
+    let result = getTicketByIdService(id)
 
-//     if (result === undefined) {
-//         res.status(HTTP_STATUS.NOT_FOUND).json({
-//             message: "Ticket not found"
-//         });
-//         return;
-//     }
+    if (result === undefined) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({
+            message: "Ticket not found"
+        });
+        return;
+    }
 
-//     res.status(HTTP_STATUS.OK).json(result)
-// };
+    res.status(HTTP_STATUS.OK).json(result)
+};
 
 export const createTicket = (req: Request, res: Response) => {
     const {title, description, priority} = req.body

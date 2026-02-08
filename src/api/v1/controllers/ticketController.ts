@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import { getAllTicketsService, getTicketByIdService, createTicketService, deleteTicketService } from "../services/ticketServices"
+import { getAllTicketsService, getTicketByIdService, createTicketService, deleteTicketService, updateTicketService } from "../services/ticketServices"
 import {HTTP_STATUS} from "../../../constants/httpConstants"
 
 export const getAllTickets = (req: Request, res: Response) => {
@@ -81,3 +81,43 @@ export const deleteTicket = (req: Request, res: Response) => {
 
     res.status(HTTP_STATUS.NO_CONTENT).send()
 };
+
+export const updateTicket = (req: Request, res: Response) => {
+    const id = parseInt(req.params.id);
+    const { priority, status} = req.body;
+
+    //Check that id entered is a valid number
+    if (Number.isNaN(id)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({ 
+            message: "ID must be convertible to a number" });
+        return;
+    }
+
+    //Validate priority if it is given
+    const validPriorities = ["critical", "high", "medium", "low"];
+    if (priority && !validPriorities.includes(priority)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Invalid priority. Must be one of: critical, high, medium, low"
+        });
+        return;
+    } 
+
+    //validate status if it is given
+    const validStatuses = ["open", "in-progress", "resolved"];
+    if (status && !validStatuses.includes(status)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({ 
+            message: "Invalid status. Must be one of: open, in-progress, resolved" 
+        });
+        return;
+    }
+
+    const updatedTicket = updateTicketService(id, req.body);
+
+    if (!updatedTicket) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ 
+            message: "Ticket not found" });
+        return;
+    }
+
+    res.status(HTTP_STATUS.OK).json(updatedTicket);
+}

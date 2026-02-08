@@ -1,6 +1,6 @@
 import {Request, Response} from "express";
-import { getAllTicketsService,  } from "../services/ticketServices"
-//getTicketByIdService, createTicketService, deleteTicketService, updateTicketService
+import { getAllTicketsService, createTicketService } from "../services/ticketServices"
+//getTicketByIdService,  deleteTicketService, updateTicketService
 import {HTTP_STATUS} from "../../../constants/httpConstants"
 
 export const getAllTickets = (req: Request, res: Response) => {
@@ -29,37 +29,37 @@ export const getAllTickets = (req: Request, res: Response) => {
 //     res.status(HTTP_STATUS.OK).json(result)
 // };
 
-// export const createTicket = (req: Request, res: Response) => {
-//     const {title, description, priority} = req.body
+export const createTicket = (req: Request, res: Response) => {
+    const {title, description, priority} = req.body
 
-//     //Check for missing title
-//     if (!title) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({
-//             message: "Missing required field: title"
-//         });
-//         return;
-//     }
+    //Check for missing title
+    if (!title) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Missing required field: title"
+        });
+        return;
+    }
 
-//     //check for missing description
-//     if (!description) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({
-//             message: "Missing required field: description"
-//         });
-//         return;
-//     }
+    //check for missing description
+    if (!description) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Missing required field: description"
+        });
+        return;
+    }
 
-//     //CHeck for priority
-//     const validPriorities = ["critical", "high", "medium", "low"];
-//     if (!priority || !validPriorities.includes(priority)) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({
-//             message: "Invalid priority. Must be one of: critical, high, medium, low"
-//         });
-//         return;
-//     }
+    //CHeck for priority
+    const validPriorities = ["critical", "high", "medium", "low"];
+    if (!priority || !validPriorities.includes(priority)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Invalid priority. Must be one of: critical, high, medium, low"
+        });
+        return;
+    }
 
-//     const newTicket = createTicketService(req.body);
-//     res.status(HTTP_STATUS.CREATED).json(newTicket)
-// };
+    const newTicket = createTicketService(req.body);
+    res.status(HTTP_STATUS.CREATED).json(newTicket)
+};
 
 // export const deleteTicket = (req: Request, res: Response) => {
 //     const id = parseInt(req.params.id);

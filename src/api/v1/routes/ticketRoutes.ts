@@ -1,12 +1,12 @@
 import { Router } from "express";
-import {getAllTickets} from "../controllers/ticketController"
+import {getAllTickets, createTicket} from "../controllers/ticketController"
 
 const router = Router();
 
 //Define the routes 
 router.get('/api/v1/tickets', getAllTickets);
 // router.get('/api/v1/tickets/:id', getTicketById);
-// router.post('/api/v1/tickets', createTicket);
+router.post('/api/v1/tickets', createTicket);
 // router.put('/api/v1/tickets/:id', updateTicket);
 // router.delete('/api/v1/tickets/:id', deleteTicket);
 

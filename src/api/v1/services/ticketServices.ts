@@ -9,3 +9,12 @@ export interface Ticket {
     createdAt: string
 }
 
+let tickets: Ticket[] = [];
+
+/**
+ * Returns all tickets
+ */
+export const getAllTicketsService = (): Ticket[] => {
+    return tickets;
+};
+

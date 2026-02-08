@@ -1,6 +1,5 @@
 import {Request, Response} from "express";
-import { getAllTicketsService, createTicketService, getTicketByIdService } from "../services/ticketServices"
-//  deleteTicketService, updateTicketService
+import { getAllTicketsService, createTicketService, getTicketByIdService, deleteTicketService, updateTicketService } from "../services/ticketServices"  
 import {HTTP_STATUS} from "../../../constants/httpConstants"
 
 export const getAllTickets = (req: Request, res: Response) => {
@@ -61,64 +60,64 @@ export const createTicket = (req: Request, res: Response) => {
     res.status(HTTP_STATUS.CREATED).json(newTicket)
 };
 
-// export const deleteTicket = (req: Request, res: Response) => {
-//     const id = parseInt(req.params.id);
+export const deleteTicket = (req: Request, res: Response) => {
+    const id = parseInt(req.params.id);
 
-//     //Check that it is a valid number
-//     if (Number.isNaN(id)) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({ 
-//             message: "ID must be convertible to a number" });
-//         return;
-//     }
+    //Check that it is a valid number
+    if (Number.isNaN(id)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({ 
+            message: "ID must be convertible to a number" });
+        return;
+    }
 
-//     const isDeleted = deleteTicketService(id);
+    const isDeleted = deleteTicketService(id);
 
-//     if (!isDeleted) {
-//         res.status(HTTP_STATUS.NOT_FOUND).json({
-//             message: "Ticket not found"
-//         });
-//         return;
-//     }
+    if (!isDeleted) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({
+            message: "Ticket not found"
+        });
+        return;
+    }
 
-//     res.status(HTTP_STATUS.NO_CONTENT).send()
-// };
+    res.status(HTTP_STATUS.NO_CONTENT).send()
+};
 
-// export const updateTicket = (req: Request, res: Response) => {
-//     const id = parseInt(req.params.id);
-//     const { priority, status} = req.body;
+export const updateTicket = (req: Request, res: Response) => {
+    const id = parseInt(req.params.id);
+    const { priority, status} = req.body;
 
-//     //Check that id entered is a valid number
-//     if (Number.isNaN(id)) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({ 
-//             message: "ID must be convertible to a number" });
-//         return;
-//     }
+    //Check that id entered is a valid number
+    if (Number.isNaN(id)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({ 
+            message: "ID must be convertible to a number" });
+        return;
+    }
 
-//     //Validate priority if it is given
-//     const validPriorities = ["critical", "high", "medium", "low"];
-//     if (priority && !validPriorities.includes(priority)) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({
-//             message: "Invalid priority. Must be one of: critical, high, medium, low"
-//         });
-//         return;
-//     } 
+    //Validate priority if it is given
+    const validPriorities = ["critical", "high", "medium", "low"];
+    if (priority && !validPriorities.includes(priority)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({
+            message: "Invalid priority. Must be one of: critical, high, medium, low"
+        });
+        return;
+    } 
 
-//     //validate status if it is given
-//     const validStatuses = ["open", "in-progress", "resolved"];
-//     if (status && !validStatuses.includes(status)) {
-//         res.status(HTTP_STATUS.BAD_REQUEST).json({ 
-//             message: "Invalid status. Must be one of: open, in-progress, resolved" 
-//         });
-//         return;
-//     }
+    //validate status if it is given
+    const validStatuses = ["open", "in-progress", "resolved"];
+    if (status && !validStatuses.includes(status)) {
+        res.status(HTTP_STATUS.BAD_REQUEST).json({ 
+            message: "Invalid status. Must be one of: open, in-progress, resolved" 
+        });
+        return;
+    }
 
-//     const updatedTicket = updateTicketService(id, req.body);
+    const updatedTicket = updateTicketService(id, req.body);
 
-//     if (!updatedTicket) {
-//         res.status(HTTP_STATUS.NOT_FOUND).json({ 
-//             message: "Ticket not found" });
-//         return;
-//     }
+    if (!updatedTicket) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ 
+            message: "Ticket not found" });
+        return;
+    }
 
-//     res.status(HTTP_STATUS.OK).json(updatedTicket);
-// };
+    res.status(HTTP_STATUS.OK).json(updatedTicket);
+};

@@ -79,3 +79,56 @@ export const updateTicketService = (id: number, updatedTicket: Partial<Ticket>):
 
     return existingTicket;
 };
+
+
+export const getTicketUrgencyService = (id: number) => {
+    //get the ticket
+    const ticket = tickets.find((t) => t.id === id);
+    if (!ticket) return undefined;
+
+    //get todays date, and the date of the ticket
+    const today = new Date().getTime();
+    const created = new Date(ticket.createdAt).getTime();
+    const numberOfDays = Math.floor((today - created) / (1000 * 60 * 60 * 24));
+
+    //Set a the ticket's priority score
+    let priorityScore = 0;
+    if (ticket.priority === "critical") priorityScore = 50;
+    else if (ticket.priority === "high") priorityScore = 30;
+    else if (ticket.priority === "medium") priorityScore = 20; 
+    else priorityScore = 10;
+
+    //get the total score
+    let totalScore = (numberOfDays * 5) + priorityScore;
+
+    let level = ""
+
+    //conditionals for setting the urgency level
+   if (ticket.status === "resolved") {
+        totalScore = 0;
+        level = "Minimal. Ticket resolved.";
+    } else if (totalScore >= 80) {
+        level = "Critical. Immediate attention required.";
+    } else if (totalScore >= 50) {
+        level = "High urgency. Prioritize resolution."; 
+    }else if (totalScore >= 30) {
+        level = "Moderate. Schedule for attention.";
+    }else {
+        level = "Low urgency. Address when capacity allows.";
+    }
+
+    return {
+        message: "Ticket urgency calculated",
+        data: {
+            id: ticket.id,
+            title: ticket.title,
+            description: ticket.description,
+            priority: ticket.priority,
+            status: ticket.status,
+            createdAt: ticket.createdAt,
+            ticketAge: numberOfDays,
+            urgencyScore: totalScore,
+            urgencyLevel: level
+        }
+    };
+};

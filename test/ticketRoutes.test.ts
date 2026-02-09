@@ -91,5 +91,23 @@ describe('Ticket API Endpoints', () => {
         expect(response.status).toBe(200);
         expect(response.body.description).toBe("this is the updated status");
     });
+
+    it('should calculate the urgency score of 50 for the critical priority ticket', async () => {
+        // Arrange
+        const criticalTicket = { 
+            title: "THIS IS CRITICAL", 
+            description: "crit ticket", 
+            priority: "critical" 
+        };
+        const setup = await request(app).post('/api/v1/tickets').send(criticalTicket);
+        const ticketId = setup.body.id;
+
+        // Act
+        const response = await request(app).get(`/api/v1/tickets/${ticketId}/urgency`);
+
+        // Assert
+        expect(response.status).toBe(200);
+        expect(response.body.data.urgencyScore).toBe(50);
+    });
 });
 

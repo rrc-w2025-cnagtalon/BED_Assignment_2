@@ -32,5 +32,25 @@ describe('Ticket API Endpoints', () => {
         expect(response.body.title).toBe('Test');
         expect(response.body.id).toBe(1);
     });
+
+    it('should retrieve a single ticket by its ID', async () => {
+        // Arrange
+        const newTicket = { 
+            title: "Test for getting this specific ticket", 
+            description: "Testing Get One Ticket", 
+            priority: "low" 
+        };
+        const setupResponse = await request(app).post('/api/v1/tickets').send(newTicket);
+        const ticketId = setupResponse.body.id;
+
+        // Act
+        const response = await request(app).get(`/api/v1/tickets/${ticketId}`);
+
+        // Assert
+        expect(response.status).toBe(200);
+        expect(response.body.id).toBe(2);
+        expect(response.body.title).toBe("Test for getting this specific ticket");
+    });
+
 });
 

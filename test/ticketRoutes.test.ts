@@ -72,5 +72,24 @@ describe('Ticket API Endpoints', () => {
         const getResponse = await request(app).get(`/api/v1/tickets/${ticketId}`);
         expect(getResponse.status).toBe(404);
     });
+
+    it('should update a tickets description', async () => {
+        // Arrange
+        const ticketToUpdate = { 
+            title: "Update Test", 
+            description: "Old description", 
+            priority: "medium" 
+        };
+        const setupResponse = await request(app).post('/api/v1/tickets').send(ticketToUpdate);
+        const ticketId = setupResponse.body.id;
+        const updatedData = { description: "this is the updated status" };
+
+        // Act
+        const response = await request(app).put(`/api/v1/tickets/${ticketId}`).send(updatedData);
+
+        // Assert
+        expect(response.status).toBe(200);
+        expect(response.body.description).toBe("this is the updated status");
+    });
 });
 

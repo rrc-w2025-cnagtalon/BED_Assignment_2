@@ -84,7 +84,7 @@ export const deleteTicket = (req: Request, res: Response) => {
 
 export const updateTicket = (req: Request, res: Response) => {
     const id = parseInt(req.params.id);
-    const { priority, status} = req.body;
+    const { title, description, priority, status} = req.body;
 
     //Check that id entered is a valid number
     if (Number.isNaN(id)) {

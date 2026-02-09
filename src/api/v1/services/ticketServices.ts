@@ -89,8 +89,7 @@ export const getTicketUrgencyService = (id: number) => {
     //get todays date, and the date of the ticket
     const today = new Date().getTime();
     const created = new Date(ticket.createdAt).getTime();
-    const numberOfDays = 3;
-    //const numberOfDays = Math.floor((today - created) / (1000 * 60 * 60 * 24));
+    const numberOfDays = Math.floor((today - created) / (1000 * 60 * 60 * 24));
 
     //Set a the ticket's priority score
     let priorityScore = 0;
@@ -100,7 +99,7 @@ export const getTicketUrgencyService = (id: number) => {
     else priorityScore = 10;
 
     //get the total score
-    let totalScore = (numberOfDays * 3) + priorityScore;
+    let totalScore = (numberOfDays * 5) + priorityScore;
 
     let level = ""
 

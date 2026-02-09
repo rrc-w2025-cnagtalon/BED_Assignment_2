@@ -127,5 +127,27 @@ describe('Ticket API Endpoints', () => {
         expect(response.status).toBe(200);
         expect(response.body.data.urgencyScore).toBe(30);
     });
+
+    it('should change urgency score to 0 because ticket status is resolved', async () => {
+        // Arrange
+        const ticket = { 
+            title: "Ticket that is resolved", 
+            description: "Resolved test", 
+            priority: "critical" 
+        };
+        const setup = await request(app).post('/api/v1/tickets').send(ticket);
+        const ticketId = setup.body.id;
+
+        // updates the ticket's status to resolved
+        await request(app).put(`/api/v1/tickets/${ticketId}`).send({ status: "resolved" });
+
+        // Act
+        const response = await request(app).get(`/api/v1/tickets/${ticketId}/urgency`);
+
+        // Assert
+        expect(response.status).toBe(200);
+        expect(response.body.data.urgencyScore).toBe(0);
+        expect(response.body.data.urgencyLevel).toBe("Minimal. Ticket resolved.");
+    });
 }); 
 

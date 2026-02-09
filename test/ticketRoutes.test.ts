@@ -109,5 +109,23 @@ describe('Ticket API Endpoints', () => {
         expect(response.status).toBe(200);
         expect(response.body.data.urgencyScore).toBe(50);
     });
-});
+
+    it('should calculate an urgency score of 30 for high priority ticket', async () => {
+        // Arrange
+        const highTicket = { 
+            title: "API Lag", 
+            description: "Responses are slow", 
+            priority: "high" 
+        };
+        const setup = await request(app).post('/api/v1/tickets').send(highTicket);
+        const ticketId = setup.body.id;
+
+        // Act
+        const response = await request(app).get(`/api/v1/tickets/${ticketId}/urgency`);
+
+        // Assert
+        expect(response.status).toBe(200);
+        expect(response.body.data.urgencyScore).toBe(30);
+    });
+}); 
 

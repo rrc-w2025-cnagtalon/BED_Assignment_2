@@ -52,5 +52,25 @@ describe('Ticket API Endpoints', () => {
         expect(response.body.title).toBe("Test for getting this specific ticket");
     });
 
+    it('should successfully create a ticket, delete, then check', async () => {
+        // Arrange
+        const ticketToDelete = { 
+            title: "Delete this ticket", 
+            description: "This ticket will be deleted", 
+            priority: "low" 
+        };
+        const setupResponse = await request(app).post('/api/v1/tickets').send(ticketToDelete);
+        const ticketId = setupResponse.body.id;
+
+        // Act
+        const response = await request(app).delete(`/api/v1/tickets/${ticketId}`);
+
+        // Assert
+        expect(response.status).toBe(204); 
+
+        // checks that its actually gone
+        const getResponse = await request(app).get(`/api/v1/tickets/${ticketId}`);
+        expect(getResponse.status).toBe(404);
+    });
 });
 
